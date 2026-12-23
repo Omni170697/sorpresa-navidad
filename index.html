@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Misión Navideña | Regalo Secreto</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.4s ease, color 0.4s ease;
+      overflow-x: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= TEMAS DE PANTALLA COMPLETA ================= */
+    body.theme-xmas {
+      background: radial-gradient(circle at top, #991b1b 0%, #5c0f0f 55%, #380707 100%);
+      color: #fef2f2;
+      padding: 20px;
+    }
+
+    body.theme-yape {
+      background: linear-gradient(160deg, #621970 0%, #7c228e 50%, #4a1056 100%);
+      color: #ffffff;
+      padding: 24px 20px;
+    }
+
+    body.theme-pedidos {
+      background: #ffffff;
+      color: #0f172a;
+      padding: 24px 20px;
+    }
+
+    body.theme-lasso {
+      background: #ECE6DF;
+      color: #1A1817;
+      padding: 20px 18px 40px;
+      justify-content: flex-start;
+    }
+
+    /* ================= LUCES NAVIDEÑAS SUPERIORES ================= */
+    .xmas-lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 4px;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .bulb {
+      width: 12px;
+      height: 18px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      animation: glow 1.6s infinite alternate;
+    }
+
+    .bulb:nth-child(4n+1) { background: #fde047; box-shadow: 0 4px 14px #fde047; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #4ade80; box-shadow: 0 4px 14px #4ade80; animation-delay: 0.4s; }
+    .bulb:nth-child(4n+3) { background: #38bdf8; box-shadow: 0 4px 14px #38bdf8; animation-delay: 0.8s; }
+    .bulb:nth-child(4n+4) { background: #fb7185; box-shadow: 0 4px 14px #fb7185; animation-delay: 1.2s; }
+
+    @keyframes glow {
+      from { opacity: 0.45; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* ================= VISTA 1: NAVIDAD ROJO Y DORADO ================= */
+    .xmas-card {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(35, 6, 6, 0.72);
+      border: 2px solid #d4af37;
+      border-radius: 26px;
+      padding: 34px 24px 36px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(212, 175, 55, 0.15);
+      margin-top: 16px;
+    }
+
+    .protocol-short {
+      background: rgba(220, 38, 38, 0.25);
+      border: 1px solid #f87171;
+      color: #fecaca;
+      padding: 13px 14px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      line-height: 1.4;
+      margin-bottom: 24px;
+      font-weight: 600;
+    }
+
+    .step-pill {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.2);
+      border: 1px solid #d4af37;
+      color: #fde68a;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 99px;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+    }
+
+    .tree-icon {
+      font-size: 3.1rem;
+      line-height: 1;
+      margin-bottom: 14px;
+      display: block;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
+    }
+
+    .xmas-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0 auto 12px;
+      max-width: 280px;
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    .xmas-sub {
+      font-size: 0.94rem;
+      color: #fca5a5;
+      margin-bottom: 28px;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      min-height: 58px;
+      position: relative;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 26px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.4);
+    }
+
+    .btn-no {
+      background: #475569;
+      color: #f8fafc;
+      position: relative;
+      z-index: 15;
+    }
+
+    /* ================= VISTA 2: YAPE PANTALLA COMPLETA ================= */
+    .yape-fullscreen {
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 82vh;
+    }
+
+    .yape-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      color: #e9d5ff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 99px;
+      margin-bottom: 18px;
+    }
+
+    .yape-logo-circle {
+      width: 68px;
+      height: 68px;
+      background: #00d1b2;
+      color: #4a1056;
+      font-weight: 900;
+      font-size: 1.35rem;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      box-shadow: 0 10px 25px rgba(0, 209, 178, 0.3);
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 24px 0 12px;
+    }
+
+    .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      transition: all 0.2s;
+    }
+
+    .dot.filled {
+      background: #00d1b2;
+      border-color: #00d1b2;
+      transform: scale(1.2);
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      width: 100%;
+      max-width: 300px;
+      margin: 12px auto 0;
+    }
+
+    .key {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 1.5rem;
+      font-weight: 600;
+      padding: 18px 0;
+      border-radius: 18px;
+    }
+
+    .key:active {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .error-msg {
+      color: #fde047;
+      font-size: 0.88rem;
+      min-height: 22px;
+      font-weight: 600;
+    }
+
+    /* ================= VISTA 3: COMPRA EXITOSA + BROMA ================= */
+    .pedidos-fullscreen {
+      width: 100%;
+      max-width: 390px;
+      text-align: center;
+    }
+
+    .check-circle {
+      width: 92px;
+      height: 92px;
+      background: #22c55e;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 22px;
+      box-shadow: 0 12px 28px rgba(34, 197, 94, 0.35);
+      animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .check-circle svg {
+      width: 50px;
+      height: 50px;
+      stroke: white;
+      stroke-width: 4.5;
+      fill: none;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .joke-box {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 2px dashed #e2e8f0;
+      animation: fadeInUp 0.7s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-unlock {
+      background: #C8372D;
+      color: #ffffff;
+      width: 100%;
+      padding: 16px;
+      font-size: 1.05rem;
+      margin-top: 14px;
+      box-shadow: 0 8px 20px rgba(200, 55, 45, 0.3);
+    }
+
+    /* ================= VISTA 4: ESTILO LASSO OFICIAL (#ECE6DF) ================= */
+    .lasso-wrapper {
+      width: 100%;
+      max-width: 430px;
+      text-align: center;
+    }
+
+    .lasso-img-header {
+      width: 100%;
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .unlock-notice {
+      background: #E2D9CE;
+      border-left: 4px solid #C8372D;
+      color: #1A1817;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .lasso-img-grupo {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .lasso-img-tour {
+      width: 100%;
+      display: block;
+      margin: 4px auto 8px;
+    }
+
+    .tour-date-pill {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 2.2px;
+      color: #1A1817;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .countdown-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 6px 0 20px;
+    }
+
+    .cd-box {
+      background: #E2D9CE;
+      padding: 10px 4px;
+      border-radius: 12px;
+      border: 1px solid rgba(26, 24, 23, 0.08);
+    }
+
+    .cd-box span {
+      display: block;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #C8372D;
+    }
+
+    .cd-box small {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #57534E;
+      text-transform: uppercase;
+    }
+
+    .scratch-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #1A1817;
+      margin: 6px 0 10px;
+    }
+
+    .scratch-box {
+      position: relative;
+      width: 100%;
+      height: 165px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #1A1817;
+      color: #ECE6DF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      box-shadow: 0 10px 24px rgba(26, 24, 23, 0.16);
+      user-select: none;
+    }
+
+    .lyric-text {
+      font-size: 1.05rem;
+      font-style: italic;
+      line-height: 1.45;
+      margin-bottom: 8px;
+      z-index: 1;
+    }
+
+    .lyric-song {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #D99B26;
+      z-index: 1;
+    }
+
+    #scratchCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .btn-new-lyric {
+      background: #1A1817;
+      color: #ECE6DF;
+      font-size: 0.85rem;
+      padding: 11px 20px;
+      margin-top: 12px;
+      border-radius: 12px;
+    }
+
+    .reset-link {
+      display: inline-block;
+      margin-top: 22px;
+      font-size: 0.75rem;
+      color: #78716C;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="theme-xmas">
+
+  <!-- LUCES NAVIDEÑAS (SOLO EN VISTA 1) -->
+  <div id="xmasLights" class="xmas-lights">
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+  </div>
+
+  <!-- VISTA 1: PROTOCOLO NAVIDEÑO ROJO & DORADO -->
+  <div id="view1" class="xmas-card">
+    <div class="protocol-short">
+      ⚠️ NO levantes la tarjeta hasta terminar los 3 pasos o el regalo se autodestruye.
+    </div>
+    <span class="step-pill">PASO 1 DE 3</span>
+    <span class="tree-icon">🎄</span>
+    <h1 class="xmas-title">¿Lista para recibir tu regalo?</h1>
+    <p class="xmas-sub">Confirma antes de continuar con la misión.</p>
+    <div class="btn-row">
+      <button class="btn-yes" onclick="goToStep2()">Sí, estoy lista</button>
+      <button class="btn-no" id="runawayBtn">No</button>
+    </div>
+  </div>
+
+  <!-- VISTA 2: YAPE A PANTALLA COMPLETA -->
+  <div id="view2" class="yape-fullscreen hidden">
+    <div>
+      <span class="yape-badge">PASO 2 DE 3</span>
+      <div class="yape-logo-circle">yape</div>
+      <h2 style="font-size: 1.35rem; margin-bottom: 6px;">Verificación de seguridad</h2>
+      <p style="color: #e9d5ff; font-size: 0.95rem;">Ingrese contraseña de Yape para continuar</p>
+
+      <div class="pin-dots" id="pinDots">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+      <div class="error-msg" id="pinError"></div>
+    </div>
+
+    <div class="keypad">
+      <button class="key" onclick="pressKey('1')">1</button>
+      <button class="key" onclick="pressKey('2')">2</button>
+      <button class="key" onclick="pressKey('3')">3</button>
+      <button class="key" onclick="pressKey('4')">4</button>
+      <button class="key" onclick="pressKey('5')">5</button>
+      <button class="key" onclick="pressKey('6')">6</button>
+      <button class="key" onclick="pressKey('7')">7</button>
+      <button class="key" onclick="pressKey('8')">8</button>
+      <button class="key" onclick="pressKey('9')">9</button>
+      <div></div>
+      <button class="key" onclick="pressKey('0')">0</button>
+      <button class="key" onclick="clearPin()">⌫</button>
+    </div>
+  </div>
+
+  <!-- VISTA 3: COMPRA EXITOSA + BROMA -->
+  <div id="view3" class="pedidos-fullscreen hidden">
+    <span style="display:inline-block; background:#f1f5f9; color:#64748b; font-size:0.75rem; font-weight:700; padding:4px 14px; border-radius:99px; margin-bottom:20px;">PASO 3 DE 3</span>
+    <div class="check-circle">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    </div>
+    <h1 style="font-size: 1.75rem; font-weight: 800; color: #0f172a; margin-bottom: 6px;">¡Compra exitosa!</h1>
+    <p style="color: #64748b; font-size: 0.95rem;">Se ha procesado el pago correctamente.</p>
+
+    <div id="jokeBox" class="joke-box hidden">
+      <h2 style="color: #C8372D; font-size: 1.5rem; font-weight: 800; margin-bottom: 8px;">jajaja es broma amor ❤️</h2>
+      <p style="color: #475569; font-size: 0.95rem;">Tu cuenta está intacta. Ya llegaste al final.</p>
+      <button class="btn-unlock" onclick="unlockFinalView()">Continuar al desbloqueo</button>
+    </div>
+  </div>
+
+  <!-- VISTA 4: ESTILO LASSO OFICIAL CON TUS 3 IMÁGENES -->
+  <div id="view4" class="lasso-wrapper hidden">
+    <img src="lasso-header.png" alt="Lasso" class="lasso-img-header" />
+
+    <div class="unlock-notice">
+      ✅ <strong>Protocolo completado:</strong> Autodestrucción cancelada. Ya tienes permiso para levantar la tarjeta del QR y revisar el fondo de la caja.
+    </div>
+
+    <img src="lasso-grupo.png" alt="Lasso Band" class="lasso-img-grupo" />
+    <img src="lasso-tour.png" alt="Una Más y Nos Vamos World Tour" class="lasso-img-tour" />
+
+    <div class="tour-date-pill">SÁBADO 3 DE ABRIL 2027 • LIMA</div>
+
+    <div class="countdown-row">
+      <div class="cd-box"><span id="days">00</span><small>Días</small></div>
+      <div class="cd-box"><span id="hours">00</span><small>Horas</small></div>
+      <div class="cd-box"><span id="minutes">00</span><small>Min</small></div>
+      <div class="cd-box"><span id="seconds">00</span><small>Seg</small></div>
+    </div>
+
+    <div class="scratch-label">✨ Raspa para descubrir nuestra frase de hoy:</div>
+
+    <div class="scratch-box" id="scratchContainer">
+      <div class="lyric-text" id="lyricText"></div>
+      <div class="lyric-song" id="lyricSong"></div>
+      <canvas id="scratchCanvas"></canvas>
+    </div>
+
+    <button class="btn-new-lyric" onclick="newScratchCard()">🔄 Raspar otra letra de Lasso</button>
+    <br />
+    <span class="reset-link" onclick="resetExperience()">Repetir broma navideña</span>
+  </div>
+
+  <script>
+    const TARGET_HASH = "f14760f435e10932e3cebcd630815edfed97c9514ea18babd5b953094fb83e1f";
+    let currentPin = "";
+
+    const lassoLyrics = [
+      { text: "“Qué buena suerte que te encontré a ti.”", song: "Lasso — Hasta Ese Día" },
+      { text: "“Cuando los años nos pinten las manos... hasta ese día me voy a quedar.”", song: "Lasso — Hasta Ese Día" },
+      { text: "“Te veo, vuelvo a levantarme. Te veo, vuelvo a respirar.”", song: "Lasso — Te Veo" },
+      { text: "“En otra vida se nos alineó la Luna y los planetas.”", song: "Lasso — En Otra Vida" },
+      { text: "“Quiero estar con ella para siempre.”", song: "Lasso — DIOS" },
+      { text: "“Cómo quisiera que tu corazón viniera con subtítulos.”", song: "Lasso — Subtítulos" },
+      { text: "“Quiero vivir sin facturas ni arrepentimientos.”", song: "Lasso — De Tú a Tú" },
+      { text: "“Nada es igual, nada es igual, nada sin tus ojos marrones.”", song: "Lasso — Ojos Marrones" },
+      { text: "“No importa la montaña si es alta o complicada, ahí estaré para subir.”", song: "Lasso — Hasta Ese Día" },
+      { text: "“Al menos llévame de souvenir.”", song: "Lasso — Souvenir" }
+    ];
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (localStorage.getItem("lasso_unlocked") === "true") {
+        showView("view4", "theme-lasso");
+        initFinalView();
+      }
+    });
+
+    function showView(viewId, themeClass) {
+      ["view1", "view2", "view3", "view4"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.body.className = themeClass;
+      document.getElementById("xmasLights").classList.toggle("hidden", themeClass !== "theme-xmas");
+      document.getElementById(viewId).classList.remove("hidden");
+    }
+
+    const runawayBtn = document.getElementById("runawayBtn");
+    function moveButton(e) {
+      if (e) e.preventDefault();
+      const maxX = 120;
+      const maxY = 140;
+      const randomX = (Math.random() - 0.5) * maxX * 2;
+      const randomY = (Math.random() - 0.5) * maxY * 2;
+      runawayBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+    }
+    runawayBtn.addEventListener("touchstart", moveButton, { passive: false });
+    runawayBtn.addEventListener("mouseover", moveButton);
+    runawayBtn.addEventListener("click", moveButton);
+
+    function goToStep2() {
+      showView("view2", "theme-yape");
+    }
+
+    async function sha256(message) {
+      const msgBuffer = new TextEncoder().encode(message);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function updateDots() {
+      const dots = document.querySelectorAll(".dot");
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle("filled", idx < currentPin.length);
+      });
+    }
+
+    async function pressKey(num) {
+      if (currentPin.length >= 6) return;
+      document.getElementById("pinError").textContent = "";
+      currentPin += num;
+      updateDots();
+
+      if (currentPin.length === 6) {
+        const hashed = await sha256(currentPin);
+        if (hashed === TARGET_HASH) {
+          setTimeout(() => {
+            showView("view3", "theme-pedidos");
+            setTimeout(() => {
+              document.getElementById("jokeBox").classList.remove("hidden");
+            }, 2200);
+          }, 250);
+        } else {
+          document.getElementById("pinError").textContent = "Contraseña incorrecta, intenta otra vez";
+          setTimeout(() => {
+            currentPin = "";
+            updateDots();
+          }, 600);
+        }
+      }
+    }
+
+    function clearPin() {
+      currentPin = currentPin.slice(0, -1);
+      updateDots();
+    }
+
+    function unlockFinalView() {
+      localStorage.setItem("lasso_unlocked", "true");
+      showView("view4", "theme-lasso");
+      initFinalView();
+    }
+
+    function resetExperience() {
+      localStorage.removeItem("lasso_unlocked");
+      currentPin = "";
+      updateDots();
+      document.getElementById("jokeBox").classList.add("hidden");
+      runawayBtn.style.transform = "translate(0, 0)";
+      showView("view1", "theme-xmas");
+    }
+
+    let countdownInterval;
+    function initFinalView() {
+      startCountdown();
+      setTimeout(newScratchCard, 50);
+    }
+
+    function startCountdown() {
+      if (countdownInterval) clearInterval(countdownInterval);
+      const concertDate = new Date("2027-04-03T21:00:00-05:00").getTime();
+
+      function updateTimer() {
+        const now = new Date().getTime();
+        const diff = concertDate - now;
+
+        if (diff <= 0) {
+          document.getElementById("days").textContent = "00";
+          document.getElementById("hours").textContent = "00";
+          document.getElementById("minutes").textContent = "00";
+          document.getElementById("seconds").textContent = "00";
+          return;
+        }
+
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById("days").textContent = String(d).padStart(2, "0");
+        document.getElementById("hours").textContent = String(h).padStart(2, "0");
+        document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+        document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+      }
+
+      updateTimer();
+      countdownInterval = setInterval(updateTimer, 1000);
+    }
+
+    let lastIndex = -1;
+    function newScratchCard() {
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * lassoLyrics.length);
+      } while (idx === lastIndex && lassoLyrics.length > 1);
+      lastIndex = idx;
+
+      document.getElementById("lyricText").textContent = lassoLyrics[idx].text;
+      document.getElementById("lyricSong").textContent = lassoLyrics[idx].song;
+
+      const canvas = document.getElementById("scratchCanvas");
+      const container = document.getElementById("scratchContainer");
+      const ctx = canvas.getContext("2d");
+
+      canvas.width = container.offsetWidth || 340;
+      canvas.height = container.offsetHeight || 165;
+
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, "#D99B26");
+      grad.addColorStop(0.5, "#EAB308");
+      grad.addColorStop(1, "#CA8A04");
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#1A1817";
+      ctx.font = "bold 15px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("✨ Desliza tu dedo aquí para raspar ✨", canvas.width / 2, canvas.height / 2 + 5);
+
+      let isDrawing = false;
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      function scratch(e) {
+        if (!isDrawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 24, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      canvas.onmousedown = (e) => { isDrawing = true; scratch(e); };
+      canvas.onmousemove = scratch;
+      window.onmouseup = () => { isDrawing = false; };
+
+      canvas.ontouchstart = (e) => { isDrawing = true; scratch(e); };
+      canvas.ontouchmove = scratch;
+      canvas.ontouchend = () => { isDrawing = false; };
+    }
+  </script>
+</body>
+</html>
